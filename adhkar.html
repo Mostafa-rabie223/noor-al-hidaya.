@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الازكار اليوميه </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --royal-blue: #020b18;
+            --accent-gold: #BF953F;
+            --neon-green: #00ff00;
+        }
+
+        body {
+            background: var(--royal-blue);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        .stars-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1931 0%, #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            text-align: center;
+            padding: 60px 0 20px 0;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldenGlow 3s infinite alternate ease-in-out;
+            font-weight: 900;
+        }
+
+        @keyframes goldenGlow {
+            from { filter: drop-shadow(0 0 5px var(--gold)); transform: scale(1); }
+            to { filter: drop-shadow(0 0 25px var(--gold)); transform: scale(1.02); }
+        }
+
+       
+        .add-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--accent-gold);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 750px;
+            margin: 20px auto 40px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .add-panel input {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--gold);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 5px;
+            font-family: 'Cairo';
+            outline: none;
+        }
+
+        .btn-add {
+            background: linear-gradient(45deg, #BF953F, #f0d78c);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .content { max-width: 850px; margin: auto; padding: 20px; }
+
+        .section-header {
+            color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+            display: block;
+            margin: 50px 0 30px 0;
+            padding-bottom: 10px;
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        
+        .tasbih-unit {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: 0.4s;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .tasbih-unit.done {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 0, 0.15);
+        }
+
+        .tasbih-unit p { font-size: 1.5rem; font-weight: 700; line-height: 1.8; margin-bottom: 25px; }
+
+        .count-disk {
+            width: 75px; height: 75px; border-radius: 50%;
+            background: linear-gradient(135deg, #BF953F, #FCF6BA);
+            color: black; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; font-weight: 900; margin: auto;
+            box-shadow: 0 0 20px var(--gold);
+            transition: 0.3s;
+        }
+
+        .done .count-disk {
+            background: var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="stars-background" id="starField"></div>
+
+<h1 class="hero-title">الأذكار اليومية</h1>
+
+<div class="add-panel">
+    <h3 style="color:var(--gold); margin-top:0;">أضف ذكرك الخاص</h3>
+    <input type="text" id="zText" placeholder="اكتب الذكر هنا..." style="width: 60%;">
+    <input type="number" id="zCount" placeholder="العدد" style="width: 70px;" min="1" value="1">
+    <button class="btn-add" onclick="createZikr()">إضافة</button>
+</div>
+
+<div class="content" id="mainList">
+    
+    <div class="section-header">أذكار الصباح</div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="3" onclick="tasbih(this)">
+        <p>رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبياً.</p>
+        <div class="count-disk">3</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت وإليك المصير.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أصبحنا على فطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد، وسنة نبينا محمد.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أصبحنا من عبادك الصالحين، اللهم اجعلنا من الذين توكلوا عليك ونوا بك.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهدايته، وأعوذ بك من شر ما فيه وشر ما بعده.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="section-header">أذكار المساء</div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="3" onclick="tasbih(this)">
+        <p>رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبياً.</p>
+        <div class="count-disk">3</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم أمسينا وأمسى الملك لله وبك أمسينا وبك نحيا وبك نموت وإليك المصير.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أمسينا على فطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد، وسنة نبينا محمد.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أمسينا من عبادك الصالحين، اللهم اجعلنا من الذين توكلوا عليك ونوا بك.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم إني أسألك خير هذا المساء فتحه ونصره ونوره وبركته وهدايته، وأعوذ بك من شر ما فيه وشر ما بعده.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="section-header">أذكار مختارة وإضافية</div>
+
+    <div class="tasbih-unit" data-original="3" onclick="tasbih(this)">
+        <p>سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.</p>
+        <div class="count-disk">3</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="3" onclick="tasbih(this)">
+        <p>اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت.</p>
+        <div class="count-disk">3</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم في العالمين إنك حميد مجيد.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم اجعلني من الذين يستمعون القول فيتبعون أحسنه، ووفقني لما تحبه وترضاه.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم إني أعوذ بك من غلبة الدين وقهر الرجال، ومن الهم والحزن والعجز والكسل والجبن والبخل.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+    <div class="tasbih-unit" data-original="1" onclick="tasbih(this)">
+        <p>اللهم اجعل لي في قلبي نورًا، وفي لساني نورًا، وفي سمعي نورًا، وفي بصري نورًا، ومن فوقي نورًا، ومن تحتي نورًا، واجعل لي نورًا.</p>
+        <div class="count-disk">1</div>
+    </div>
+
+</div>
+
+<script>
+    
+    function initStars() {
+        const container = document.getElementById('starField');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            container.appendChild(star);
+        }
+    }
+    initStars();
+
+ 
+    function tasbih(el) {
+        let disk = el.querySelector('.count-disk');
+        let original = el.getAttribute('data-original');
+        
+        if (el.classList.contains('done')) {
+            el.classList.remove('done');
+            disk.innerText = original;
+            return;
+        }
+
+        let current = parseInt(disk.innerText);
+        if (current > 1) {
+            disk.innerText = current - 1;
+        } else {
+            disk.innerHTML = '<i class="fas fa-check"></i>';
+            el.classList.add('done');
+        }
+    }
+
+    
+    function createZikr() {
+        const text = document.getElementById('zText').value;
+        const num = document.getElementById('zCount').value;
+        if (!text) return;
+
+        const list = document.getElementById('mainList');
+        const unit = document.createElement('div');
+        unit.className = 'tasbih-unit';
+        unit.setAttribute('data-original', num);
+        unit.onclick = function() { tasbih(this); };
+        unit.innerHTML = `<p>${text}</p><div class="count-disk">${num}</div>`;
+        
+        list.prepend(unit);
+        document.getElementById('zText').value = "";
+    }
+</script>
+
+</body>
+</html>

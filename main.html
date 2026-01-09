@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الهداية | صيام السنة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --royal-blue: #020b18;
+            --accent-gold: #BF953F;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--royal-blue);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* خلفية النجوم المتحركة */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1931 0%, #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* أنيميشن العنوان المطور */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: titleFloat 3s infinite ease-in-out alternate;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+
+        @keyframes titleFloat {
+            from { transform: translateY(0); filter: brightness(1); }
+            to { transform: translateY(-10px); filter: brightness(1.3); }
+        }
+
+        /* مساحة إعلانية منسقة */
+        .moop {
+            width: 90%;
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto 40px;
+            background: var(--glass);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+        }
+
+        /* حاوية المحتوى */
+        .content {
+            max-width: 800px;
+            margin: auto;
+            padding: 0 20px 60px;
+        }
+
+        /* كارت المعلومة */
+        .info-card {
+            background: var(--glass);
+            border: 1px solid rgba(191, 149, 63, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .info-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.01);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d1d1d1;
+            margin: 0;
+            text-align: justify;
+        }
+
+        /* أيقونة هلال ذهبية صغيرة */
+        .info-card::before {
+            content: "\f51e"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-size: 1.5rem;
+            color: rgba(255, 215, 0, 0.1);
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .info-card strong { font-size: 1.2rem; }
+            .info-card p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="starField"></div>
+
+<header class="hero">
+    <h1>صيام السنة</h1>
+</header>
+
+<div class="moop">مساحة إعلانية مخصصة</div>
+
+<section class="content">
+
+    <div class="info-card">
+        <strong>صيام يوم الاثنين</strong>
+        <p>يعتبر صيام يوم الاثنين من سنن النبي ﷺ المؤكدة، حيث كان يحرص على صيامه دائماً. وقد روى أبو قتادة رضي الله عنه أن النبي ﷺ قال: "يُعرض عملي يوم الاثنين والخميس، فأحب أن يُعرض عملي وأنا صائم". صيام الاثنين يعلّم الإنسان الصبر ويجعل قلبه أكثر تقوى، كما يساعد على تنظيم النفس وتدريبها على الالتزام بالطاعات.</p>
+    </div>
+
+    <div class="info-card">
+        <strong>صيام يوم الخميس</strong>
+        <p>يُستحب صيام يوم الخميس مع الاثنين لأنهما يومان يَعرض فيهما الأعمال على الله. صيام الخميس يُعطي المؤمن فرصة للتوبة عن الذنوب والابتعاد عن المعاصي، كما أنه وسيلة لزيادة الحسنات والمغفرة. من يصوم هذين اليومين بانتظام يجد نفسه أقرب إلى الله وأكثر قدرة على الصبر والتحمل.</p>
+    </div>
+
+    <div class="info-card">
+        <strong>صيام أيام البيض (13، 14، 15)</strong>
+        <p>هي الأيام التي يكتمل فيها القمر. قال النبي ﷺ: "صوموا ثلاثة أيام من كل شهر، فإن صيام ثلاثة أيام من كل شهر كصيام الدهر كله". هذا الصيام يكفر الذنوب ويزيد من الحسنات، ويعتبر تدريباً للإنسان على الالتزام والطاعة، ويغرس عادة الطاعة المستمرة.</p>
+    </div>
+
+    <div class="info-card">
+        <strong>صيام يوم عاشوراء</strong>
+        <p>صيام اليوم العاشر من محرم، قال عنه النبي ﷺ: "أحتسب على الله أن يكفر السنة التي قبله". هذا اليوم يحمل معاني عظيمة لنجاة موسى عليه السلام، ويعلّم المؤمن الصبر والتضرع إلى الله. يُستحب صيام يوم قبله أو بعده مخالفةً لليهود.</p>
+    </div>
+
+    <div class="info-card">
+        <strong>صيام يوم عرفة</strong>
+        <p>سنة مؤكدة لغير الحاج، وهو اليوم التاسع من ذي الحجة. قال ﷺ: "يكفر سنتين، السنة التي قبله والسنة التي بعده". وسيلة عظيمة لزيادة الحسنات وتطهير النفس بروح صافية قبل العيد.</p>
+    </div>
+
+    <div class="info-card">
+        <strong>نصائح وفضل الصيام</strong>
+        <p>الصيام خارج رمضان من أفضل القربات، يطهر القلب وينمي الصبر. يُنصح الصائم بإخلاص النية، والإكثار من الذكر وتلاوة القرآن، وتجنب اللغو والغضب ليكون الصيام سبباً في سمو الروح والقرب من الخالق.</p>
+    </div>
+
+</section>
+
+<script>
+    function createStars() {
+        const field = document.getElementById('starField');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            field.appendChild(star);
+        }
+    }
+    createStars();
+</script>
+
+</body>
+</html>

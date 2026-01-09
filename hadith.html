@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الهداية | الأحاديث النبوية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --royal-blue: #020b18;
+            --accent-gold: #BF953F;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--royal-blue);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+       
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1931 0%, #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+       
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, rgba(2, 11, 24, 0.8), transparent);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+        }
+        .ad-box {
+            width: 90%;
+            max-width: 728px;
+            height: 90px;
+            margin: 10px auto 30px;
+            background: var(--glass);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+        }
+
+       
+        .content {
+            max-width: 600px;
+            margin: auto;
+            padding: 0 15px 50px;
+        }
+
+       
+        .hadith-card {
+            background: var(--glass);
+            border: 1px solid rgba(191, 149, 63, 0.3);
+            border-right: 4px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hadith-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .hadith-card p {
+            margin: 0;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        /* أيقونة ﷺ والزخرفة */
+        .hadith-card::before {
+            content: "\f663"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 15px;
+            bottom: 10px;
+            font-size: 1.2rem;
+            color: rgba(191, 149, 63, 0.2);
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hadith-card p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="starField"></div>
+
+<header class="hero">
+    <h1>الأحاديث النبوية</h1>
+</header>
+
+<div class="ad-box">مساحة إعلانية مستهدفة</div>
+
+<section class="content">
+    <div class="hadith-card"><p>قال ﷺ: من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من كان يؤمن بالله واليوم الآخر فليكرم ضيفه".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "من لا يرحم لا يُرحم".</p></div>
+    <div class="hadith-card"><p>عن ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "لا تغضب".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله ﷺ: "من كذب عليّ متعمداً فليتبوأ مقعده من النار".</p></div>
+    <div class="hadith-card"><p>عن عائشة رضي الله عنها قالت: قال رسول الله ﷺ: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "الراحمون يرحمهم الرحمن".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "الدين النصيحة".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من صلى عليّ صلاة صلى الله عليه بها عشراً".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن عباس رضي الله عنهما قال: قال رسول الله ﷺ: "خيركم من تعلم القرآن وعلمه".</p></div>
+    <div class="hadith-card"><p>عن أبي موسى الأشعري رضي الله عنه قال: قال رسول الله ﷺ: "من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من أحب أن يُبسط له في رزقه ويُنسأ له في أثره فليصل رحمه".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من صمت نجا".</p></div>
+    <div class="hadith-card"><p>عن جابر بن عبد الله رضي الله عنهما قال: قال رسول الله ﷺ: "المسلم من سلم المسلمون من لسانه ويده".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن عمرو رضي الله عنهما قال: قال رسول الله ﷺ: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف".</p></div>
+    <div class="hadith-card"><p>عن ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "من حسن إسلام المرء تركه ما لا يعنيه".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له".</p></div>
+    <div class="hadith-card"><p>عن أبي سعيد الخدري رضي الله عنه قال: قال رسول الله ﷺ: "من دل على خير فله مثل أجر فاعله".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن عباس رضي الله عنهما قال: قال رسول الله ﷺ: "لا يحل لمسلم أن يهجر أخاه فوق ثلاث ليال".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "الحياء شعبة من الإيمان".</p></div>
+    <div class="hadith-card"><p>عن ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "اتق دعوة المظلوم فإنها ليس بينها وبين الله حجاب".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "الطهور شطر الإيمان".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من صلى الفجر جماعة فهو في ذمة الله".</p></div>
+    <div class="hadith-card"><p>عن عائشة رضي الله عنها قالت: قال رسول الله ﷺ: "الكلمة الطيبة صدقة".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت".</p></div>
+    <div class="hadith-card"><p>عن عبد الله بن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "أحب الأعمال إلى الله أدومها وإن قل".</p></div>
+    <div class="hadith-card"><p>عن ابن عباس رضي الله عنهما قال: قال رسول الله ﷺ: "إن من أحبكم إليّ وأقربكم مني مجلساً يوم القيامة أحاسنكم أخلاقاً".</p></div>
+    <div class="hadith-card"><p>عن أبو هريرة رضي الله عنه قال: قال رسول الله ﷺ: "إذا أحب الله عبداً ابتلاه".</p></div>
+    <div class="hadith-card"><p>عن ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: "من سلك طريقاً يلتمس فيه علماً سهل الله له طريقاً إلى الجنة".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "أكمل المؤمنين إيماناً أحسنهم خلقاً".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "المؤمن للمؤمن كالبنيان يشد بعضه بعضاً".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "الرفق لا يكون في شيء إلا زانه، ولا ينزع من شيء إلا شانه".</p></div>
+    <div class="hadith-card"><p>عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: "من غشنا فليس منا".</p></div>
+    <div class="hadith-card"><p>عن أنس رضي الله عنه قال: قال رسول الله ﷺ: "تبسمك في وجه أخيك صدقة".</p></div>
+</section>
+
+<script>
+   
+    function createStars() {
+        const field = document.getElementById('starField');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            field.appendChild(star);
+        }
+    }
+    createStars();
+</script>
+
+</body>
+</html>

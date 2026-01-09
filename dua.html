@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الهداية | الأدعية المستجابة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --royal-blue: #020b18;
+            --accent-gold: #BF953F;
+            --glass-white: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            background: var(--royal-blue);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* خلفية النجوم المتحركة */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1931 0%, #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* الهيدر الذهبي */
+        .hero {
+            height: 35vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(2, 11, 24, 0.9), transparent);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(to bottom, #BF953F, #FCF6BA, #B38728);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+
+        /* منطقة المحتوى */
+        .content {
+            max-width: 650px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        /* بطاقة الدعاء الفاخرة */
+        .dua-card {
+            background: var(--glass-white);
+            border: 1px solid rgba(191, 149, 63, 0.2);
+            border-top: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(15px);
+            position: relative;
+            transition: 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .dua-card:hover {
+            transform: scale(1.03);
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .dua-card p {
+            margin: 0;
+            font-size: 1.3rem;
+            line-height: 1.9;
+            font-weight: 700;
+            color: #f8f8f8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* رمز الزخرفة */
+        .dua-card::after {
+            content: "🤲";
+            display: block;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        /* التجاوب مع الموبايل */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.5rem; }
+            .dua-card { padding: 20px; }
+            .dua-card p { font-size: 1.1rem; }
+            .hero { height: 25vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="starField"></div>
+
+<header class="hero">
+    <h1>الادعيه</h1> 
+</header>
+
+<section class="content">
+    <div class="dua-card"><p>اللهم بلغنا رمضان لا فاقدين ولا مفقودين</p></div>
+    <div class="dua-card"><p>اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني مقيم الصلاة ومن ذريتي ربنا وتقبل دعاء.</p></div>
+    <div class="dua-card"><p>اللهم ارزقني حبك وحب من يحبك وحب كل عمل يقربني إليك.</p></div>
+    <div class="dua-card"><p>اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وغلبة الدين وقهر الرجال.</p></div>
+    <div class="dua-card"><p>اللهم اجعل القرآن ربيع قلبي ونور صدري وجلاء حزني وذهاب همي.</p></div>
+    <div class="dua-card"><p>اللهم اجعل لي نورًا في قلبي ونورًا في بصري ونورًا في سمعي ونورًا في قلبي ونورًا من خلفي ومن أمامي وعن يميني وعن شمالي ومن فوقي ومن تحتي، واجعل لي نورًا.</p></div>
+    <div class="dua-card"><p>اللهم إني أسألك الجنة وأستجير بك من النار.</p></div>
+    <div class="dua-card"><p>اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير والموت راحة لي من كل شر.</p></div>
+    <div class="dua-card"><p>اللهم إني أعوذ بك من علم لا ينفع، ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعاء لا يُسمع.</p></div>
+    <div class="dua-card"><p>اللهم اجعل خير عمري آخره، وخير عملي خواتمه، وخير أيامي يوم ألقاك فيه.</p></div>
+    <div class="dua-card"><p>اللهم إني أعوذ بك من الفتن ما ظهر منها وما بطن.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني لك شاكرًا، لك ذاکرًا، لك مخبتًا، إليك أواهًا منيبًا.</p></div>
+    <div class="dua-card"><p>اللهم اجعل عملي كله خالصًا لوجهك الكريم ولا تجعل فيه لأحد سواك شيئًا.</p></div>
+    <div class="dua-card"><p>اللهم إني أسألك عيشة هنية، وموتة سوية، ومردًا غير مخزٍ ولا فاضح.</p></div>
+    <div class="dua-card"><p>اللهم إني أعوذ بك من أن أضل أو أُضل، أو أزل أو أُزل، أو أظلم أو أُظلم، أو أجهل أو يُجهل علي.</p></div>
+    <div class="dua-card"><p>اللهم اجعل قلبي مطمئنًا بذكرك، ولساني ذاكرًا لك، وعيني شاكرة لك، وأذني صاغية لقولك.</p></div>
+    <div class="dua-card"><p>اللهم اجعلنا من الذين يستمعون القول فيتبعون أحسنه.</p></div>
+    <div class="dua-card"><p>اللهم ارزقني الهدى والتقى والعفاف والغنى.</p></div>
+    <div class="dua-card"><p>اللهم اجعل لي في كل خطوة أكتبها في حياتي رضاك، وباعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من عبادك الصالحين الذين لا خوف عليهم ولا هم يحزنون.</p></div>
+    <div class="dua-card"><p>اللهم اجعلنا من الذين يحبونك ويحبون رسلك ويحبون عبادك الصالحين.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من المتوكلين عليك والراجيين رحمتك.</p></div>
+    <div class="dua-card"><p>اللهم ارزقني قلبًا خاشعًا ولسانًا ذاكراً وعملًا صالحًا مقبولًا.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين إذا أحسنوا استبشروا وإذا أساءوا استغفروا.</p></div>
+    <div class="dua-card"><p>اللهم اجعل لي نورًا في قبري، ونورًا في صدري، ونورًا في سمعي، ونورًا في بصري، ونورًا في داري.</p></div>
+    <div class="dua-card"><p>اللهم اجعل لي من أمري فرجًا ومن كل همٍّ مخرجًا.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يسارعون في الخيرات ويهجرون المنكرات.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يرضون بقضائك ويقبلون حكمك.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يداومون على طاعتك وذكر الله.</p></div>
+    <div class="dua-card"><p>اللهم اجعل لي من كل ضيق مخرجًا ومن كل همّ فرجًا.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يذكرونك قيامًا وقعودًا وعلى جنوبهم.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يسعون في رضاك ويجتنبون معاصيك.</p></div>
+    <div class="dua-card"><p>اللهم اجعلني من الذين يثبتون على دينك ويخلصون عبادتك.</p></div>
+</section>
+
+<script>
+    function createStars() {
+        const field = document.getElementById('starField');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.5 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            field.appendChild(star);
+        }
+    }
+    createStars();
+</script>
+
+</body>
+</html>

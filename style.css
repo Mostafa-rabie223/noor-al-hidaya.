@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@200;500;900&display=swap');
+
+:root {
+    --base-dark: #020b18;      
+    --navy-glass: rgba(10, 31, 59, 0.75); 
+    --accent-gold: #c6a664;    
+    --gold-bright: #f0d78c;    
+    --text-silver: #e0e6ed;    
+    --gold-glow: rgba(198, 166, 100, 0.25);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--base-dark);
+    color: var(--text-silver);
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--base-dark); }
+::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 10px; }
+.hero {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    background: radial-gradient(circle at center, #0a1f3b 0%, var(--base-dark) 100%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 1;
+    animation: starsTwinkle 10s linear infinite; 
+}
+
+@keyframes starsTwinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.hero h1 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    z-index: 2;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 50%, #8e733b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px var(--gold-glow));
+    opacity: 0;
+    animation: titleReveal 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes titleReveal {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); letter-spacing: -5px; }
+    100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 2px; }
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    opacity: 0.8;
+    margin-top: 15px;
+    letter-spacing: 3px;
+    z-index: 2;
+}
+.container.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 60px 8%;
+    max-width: 1250px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    position: relative;
+    background: var(--navy-glass);
+    border-radius: 22px;
+    text-decoration: none;
+    overflow: hidden;
+    border: 1px solid rgba(198, 166, 100, 0.12);
+    backdrop-filter: blur(12px);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    filter: grayscale(30%) brightness(0.9);
+    transition: var(--transition);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.card h3 {
+    padding: 18px;
+    text-align: center;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 1.4rem;
+    color: var(--text-silver);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 15px var(--gold-glow);
+}
+
+.card:hover img {
+    filter: grayscale(0%) brightness(1.1);
+    transform: scale(1.05);
+}
+
+.card:hover h3 {
+    color: var(--accent-gold);
+}
+.tasbeeh-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.tasbeeh-card {
+    background: linear-gradient(145deg, #0a192f, #050e1a);
+    padding: 40px;
+    border-radius: 40px;
+    border: 1px solid rgba(198, 166, 100, 0.2);
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+}
+
+.counter-circle {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 30px auto;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.counter-circle:active {
+    transform: scale(0.95);
+}
+
+.count-display {
+    position: absolute;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    text-shadow: 0 0 20px rgba(198, 166, 100, 0.3);
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.35s;
+    transform-origin: 50% 50%;
+}
+
+.tasbeeh-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.tasbeeh-controls button {
+    background: rgba(198, 166, 100, 0.1);
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+section.content,
+.container.content {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+section.content h3,
+.container.content h3 {
+    font-family: 'Aref Ruqaa', serif;
+    color: var(--accent-gold);
+    font-size: 1.7rem;
+    margin: 35px 0 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(198, 166, 100, 0.2);
+}
+
+section.content p,
+.container.content p {
+    background: rgba(10, 31, 59, 0.45);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(198, 166, 100, 0.15);
+    border-right: 5px solid var(--accent-gold);
+    color: var(--text-silver);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: justify;
+    transition: 0.3s ease;
+}
+
+section.content p:hover,
+.container.content p:hover {
+    transform: translateX(-5px);
+    background: rgba(10, 31, 59, 0.6);
+}
+
+@media (max-width: 768px) {
+    .container.grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        padding: 40px 5%;
+        gap: 15px;
+    }
+    .card img { height: 130px; }
+    .card h3 { font-size: 1.1rem; padding: 12px; }
+}
+
+@media (max-width: 600px) {
+    section.content,
+    .container.content {
+        padding: 0 15px;
+    }
+    section.content p,
+    .container.content p {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}
+#senior-sidebar-tips {
+    max-width: 320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.sidebar-header h3 {
+    font-family: 'Aref Ruqaa', serif;
+    color: #c6a664;
+    font-size: 1.5rem;
+    white-space: nowrap;
+}
+
+.gold-line {
+    height: 2px;
+    flex-grow: 1;
+    background: linear-gradient(to left, transparent, #c6a664);
+}
+
+.gold-line:last-child {
+    background: linear-gradient(to right, transparent, #c6a664);
+}
+
+
+.luxury-tip-card {
+    background: rgba(10, 31, 59, 0.85); 
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    border: 1px solid rgba(198, 166, 100, 0.3);
+    border-right: 5px solid #c6a664; 
+    transition: all 0.4s ease;
+}
+
+.luxury-tip-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #f0d78c;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+
+.tip-badge {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: #c6a664;
+    color: #020b18;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.8rem;
+    box-shadow: 0 5px 15px rgba(198, 166, 100, 0.4);
+}
+
+.luxury-tip-card h4 {
+    font-family: 'Aref Ruqaa', serif;
+    color: #f0d78c;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(240, 215, 140, 0.3);
+}
+
+.luxury-tip-card p {
+    color: #e0e6ed;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+    text-align: justify;
+}
